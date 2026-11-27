@@ -7,7 +7,7 @@ Búsqueda de ofertas de trabajo/pequeños proyectos
 ## Funcionalidad 2 una frase ← sesiones 9–10
 Mejora del curriculum con IA
 ## Stack y por qué lo sabemos defender
-Javascript, HTML y CSS/Tailwind | Supabase (PostgreeSQL)
+Javascript, HTML y CSS/Tailwind | Supabase (PostgreeSQL) | API FastApi | Todo desplegado en Supabase tanto codigo como base de datos.
 ## Agente elegido cuota disponible · plan B si se agota
 Agente elegido Codex, si se acaba tenemos más cuentas de codex
 ## Equipo nombres · revisor de la sesión 3
