@@ -8,6 +8,16 @@
 
 **Input**: User description: "JobLink es una plataforma orientada a jóvenes que buscan adquirir experiencia laboral y oportunidades profesionales. Una misma cuenta permite buscar y publicar ofertas. Tanto empresas como particulares pueden publicar trabajos a tiempo completo, parcial, temporal y proyectos colaborativos. Los usuarios pueden buscar y filtrar ofertas, consultar sus detalles y enviar solicitudes para participar. Los publicadores pueden consultar las solicitudes recibidas y aceptarlas o rechazarlas. Los solicitantes pueden consultar el estado de sus solicitudes. No se incluye la mejora del currículum mediante IA ni el sistema de niveles de experiencia."
 
+## Clarifications
+
+### Session 2026-12-11
+
+- Q: ¿Puede un usuario volver a solicitar una oferta después de que su solicitud anterior haya sido rechazada? → A: Se puede volver a solicitar mientras la oferta esté disponible.
+- Q: ¿Las ofertas de JobLink deben ser siempre remuneradas o pueden publicarse también oportunidades sin remuneración? → A: Pueden ser remuneradas o no remuneradas, pero la compensación debe indicarse claramente.
+- Q: Cuando el publicador acepta una solicitud, ¿puede aceptar también otras solicitudes para la misma oferta? → A: El publicador define un número máximo de participantes al publicar la oferta.
+- Q: ¿Qué información debe enviar un usuario cuando solicita participar en una oferta? → A: Se envía el perfil del usuario y un mensaje breve opcional.
+- Q: ¿Quién puede consultar el perfil del solicitante y su mensaje breve asociado a una solicitud? → A: Solo el solicitante y el publicador pueden verlo tras enviar la solicitud.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Descubrir oportunidades relevantes (Priority: P1)
@@ -90,6 +100,11 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 
 ### Edge Cases
 
+- Una oferta debe indicar si es remunerada o no remunerada y, cuando corresponda, describir la compensación ofrecida.
+- Un usuario puede volver a solicitar una oferta después de un rechazo mientras la oferta siga disponible; no puede mantener más de una solicitud activa para la misma oferta.
+
+- El publicador debe definir un número máximo de participantes mayor que cero; al alcanzar ese límite de solicitudes aceptadas, la oferta deja de admitir nuevas solicitudes.
+
 - Una búsqueda sin coincidencias muestra un mensaje informativo y permite modificar los criterios.
 - Los filtros se pueden combinar; si la combinación no devuelve resultados, se informa claramente sin mostrar ofertas incompatibles.
 - Una oferta debe tener al menos un tipo de trabajo válido y no puede publicarse con información obligatoria vacía.
@@ -97,10 +112,21 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 - Un usuario no autenticado puede consultar ofertas públicas, pero debe autenticarse antes de publicar o enviar una solicitud.
 - La eliminación o cierre de una oferta impide nuevas solicitudes y conserva para las partes autorizadas el estado de las solicitudes ya registradas.
 - Las acciones sobre ofertas y solicitudes deben rechazar accesos a datos que no pertenecen al usuario solicitante o publicador autorizado.
+- La solicitud incluye el perfil del usuario y un mensaje breve opcional; no incluye un currículum adjunto.
+- El perfil y el mensaje de una solicitud no son visibles para otros usuarios que solo consulten la oferta.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
+
+- **FR-004b**: El sistema MUST exigir que cada oferta indique si es remunerada o no remunerada y muestre los detalles de la compensación cuando exista.
+- **FR-010a**: El sistema MUST permitir que un usuario vuelva a solicitar una oferta después de un rechazo mientras la oferta siga disponible, conservando el historial de solicitudes anteriores.
+
+- **FR-004a**: El sistema MUST exigir que el publicador defina un número máximo de participantes mayor que cero antes de publicar una oferta.
+- **FR-014a**: El sistema MUST impedir nuevas solicitudes cuando el número de solicitudes aceptadas alcance el máximo de participantes definido para la oferta.
+- **FR-011a**: El sistema MUST permitir que una solicitud incluya el perfil del solicitante y un mensaje breve opcional.
+- **FR-011b**: El sistema MUST conservar el contenido del mensaje enviado junto con la solicitud para que pueda ser consultado por el solicitante y el publicador autorizado.
+- **FR-011c**: El sistema MUST restringir la consulta del perfil y del mensaje de una solicitud al solicitante y al publicador de la oferta, una vez enviada la solicitud.
 
 - **FR-001**: El sistema MUST permitir que una misma cuenta autenticada actúe como solicitante y como publicador.
 - **FR-002**: El sistema MUST permitir que empresas y particulares publiquen ofertas.
@@ -123,9 +149,16 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 
 ### Key Entities *(include if feature involves data)*
 
+- **Compensación**: Información que indica si una oferta es remunerada o no remunerada y describe el pago o beneficio ofrecido cuando proceda.
+
+- **Límite de participantes**: Número máximo de personas que pueden ser aceptadas para una oferta, definido por el publicador al crearla.
+
 - **Usuario**: Cuenta que puede buscar ofertas y, con autenticación, publicar ofertas o enviar solicitudes. Puede actuar en ambos roles.
 - **Oferta**: Oportunidad laboral o proyecto publicado por una empresa o particular, con título, descripción, tipo de trabajo, requisitos, modalidad o ubicación, publicador y disponibilidad.
 - **Solicitud**: Petición de un usuario para participar en una oferta, vinculada a un solicitante y una oferta, con fecha y estado pendiente, aceptada o rechazada.
+- **Historial de solicitudes**: Conjunto de solicitudes anteriores y actuales de un usuario para una oferta, que permite conservar rechazos previos sin permitir más de una solicitud activa simultánea.
+- **Contenido de solicitud**: Perfil del solicitante y mensaje breve opcional asociados a una solicitud; no incluye un currículum adjunto en esta versión.
+- **Visibilidad de solicitud**: El perfil y el mensaje asociado solo son accesibles para el solicitante y el publicador autorizado de la oferta.
 - **Estado de solicitud**: Situación actual de una solicitud; comienza como pendiente y puede cambiar a aceptada o rechazada por el publicador.
 
 ## Success Criteria *(mandatory)*
