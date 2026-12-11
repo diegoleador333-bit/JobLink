@@ -18,6 +18,10 @@
 - Q: ¿Qué información debe enviar un usuario cuando solicita participar en una oferta? → A: Se envía el perfil del usuario y un mensaje breve opcional.
 - Q: ¿Quién puede consultar el perfil del solicitante y su mensaje breve asociado a una solicitud? → A: Solo el solicitante y el publicador pueden verlo tras enviar la solicitud.
 
+### Aclaración posterior a /speckit-clarify — 2026-12-11
+
+- Cuando una oferta alcanza el número máximo de participantes aceptados, las solicitudes restantes se mantienen pendientes por si algún candidato aceptado abandona. Mientras el número de participantes aceptados alcance el máximo establecido, no se pueden aceptar más participantes. Queda por definir cómo se registra y gestiona el abandono de un candidato aceptado.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Descubrir oportunidades relevantes (Priority: P1)
@@ -103,7 +107,8 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 - Una oferta debe indicar si es remunerada o no remunerada y, cuando corresponda, describir la compensación ofrecida.
 - Un usuario puede volver a solicitar una oferta después de un rechazo mientras la oferta siga disponible; no puede mantener más de una solicitud activa para la misma oferta.
 
-- El publicador debe definir un número máximo de participantes mayor que cero; al alcanzar ese límite de solicitudes aceptadas, la oferta deja de admitir nuevas solicitudes.
+- El publicador debe definir un número máximo de participantes mayor que cero; al alcanzar ese límite de solicitudes aceptadas, las solicitudes restantes permanecen pendientes y no se pueden aceptar más participantes mientras el límite siga completo.
+- La forma de registrar y gestionar el abandono de un candidato aceptado queda fuera de esta aclaración y debe definirse posteriormente.
 
 - Una búsqueda sin coincidencias muestra un mensaje informativo y permite modificar los criterios.
 - Los filtros se pueden combinar; si la combinación no devuelve resultados, se informa claramente sin mostrar ofertas incompatibles.
@@ -124,6 +129,8 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 
 - **FR-004a**: El sistema MUST exigir que el publicador defina un número máximo de participantes mayor que cero antes de publicar una oferta.
 - **FR-014a**: El sistema MUST impedir nuevas solicitudes cuando el número de solicitudes aceptadas alcance el máximo de participantes definido para la oferta.
+- **FR-014b**: El sistema MUST mantener en estado pendiente las solicitudes restantes cuando el número de participantes aceptados alcance el máximo definido.
+- **FR-014c**: El sistema MUST impedir que el publicador acepte más participantes mientras el número de participantes aceptados alcance el máximo definido.
 - **FR-011a**: El sistema MUST permitir que una solicitud incluya el perfil del solicitante y un mensaje breve opcional.
 - **FR-011b**: El sistema MUST conservar el contenido del mensaje enviado junto con la solicitud para que pueda ser consultado por el solicitante y el publicador autorizado.
 - **FR-011c**: El sistema MUST restringir la consulta del perfil y del mensaje de una solicitud al solicitante y al publicador de la oferta, una vez enviada la solicitud.
@@ -177,6 +184,7 @@ Como solicitante, quiero consultar el estado de mis solicitudes para saber si si
 - La autenticación y la gestión básica de cuentas existen o se proporcionarán como dependencia del producto; esta especificación define su uso, no su diseño detallado.
 - Las ofertas y solicitudes pertenecen a usuarios identificables dentro de JobLink y se conservan mientras sean necesarias para consultar su historial y estado.
 - Los estados permitidos de una solicitud son pendiente, aceptada y rechazada; no se incluye un flujo adicional de entrevistas, mensajería o contratación.
+- No se define todavía cómo un candidato aceptado abandona una oferta ni cómo se libera formalmente una plaza; las solicitudes pendientes se conservan para una futura gestión de esa situación.
 - La plataforma admite consulta desde dispositivos habituales con conexión a internet; no se define aquí una aplicación nativa independiente.
 - Las empresas y particulares comparten el mismo flujo de publicación; la distinción de tipo de publicador se conserva como información de perfil u oferta cuando sea necesaria.
 - La mejora del currículum mediante IA y el sistema de niveles de experiencia están explícitamente fuera del alcance de esta versión.

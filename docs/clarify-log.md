@@ -58,4 +58,14 @@
 
 ### Ambigüedades no detectadas por ninguno
 
-- No se registraron ambigüedades adicionales en este registro aparte de las cinco preguntas formuladas y respondidas durante `/speckit-clarify`.
+- No se registraron otras ambigüedades en la revisión inicial aparte de las cinco preguntas formuladas y respondidas durante `/speckit-clarify`. Posteriormente se detectó la gestión de solicitudes pendientes cuando una oferta alcanza su límite.
+
+## 4. Aclaración detectada después de clarify
+
+**Ambigüedad:** Cuando una oferta alcanza el número máximo de participantes, no estaba definido qué ocurre con las solicitudes restantes.
+
+**Decisión:** Las solicitudes restantes se mantienen pendientes por si algún candidato aceptado abandona. No se pueden aceptar más participantes mientras el número de aceptados alcance el máximo establecido.
+
+**Justificación:** Mantener las solicitudes pendientes permite conservar candidaturas disponibles para cubrir una plaza si queda libre, sin superar el máximo de participantes definido por el publicador.
+
+**Pendiente de definir:** Cómo abandona un candidato aceptado, cómo se registra ese abandono y cuándo se considera liberada una plaza.
