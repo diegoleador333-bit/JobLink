@@ -1,50 +1,78 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: unversioned scaffold -> 1.0.0
+- Modified principles: template placeholders replaced with five project principles.
+- Added sections: Technology and Security Constraints; Development Workflow and Quality Gates.
+- Removed sections: none.
+- Follow-up TODOs: ratification date is unknown and must be confirmed by the project owners.
+-->
+# JobLink Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Contract-First Full-Stack Architecture
+JobLink MUST expose functionality through documented REST API contracts using OpenAPI.
+The approved backend stack includes Java 21 with Spring Boot and FastAPI; every service
+MUST declare its ownership, boundary, runtime, and API contract so that the coexistence
+of both frameworks remains explicit and testable. Frontend code MUST use JavaScript,
+HTML, and CSS or Tailwind CSS according to the approved feature plan.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Integration Tests for Every Endpoint
+Every new or materially changed endpoint MUST have integration tests covering its HTTP
+contract, validation, authorization behavior where applicable, persistence effects, and
+relevant error responses. An endpoint change is not complete until its integration tests
+pass in the supported project environment.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Measurable Quality Gate
+The project MUST maintain at least 70% automated test coverage for the code included in
+the quality measurement scope. Pull requests MUST report the coverage result, and a
+change that lowers coverage below 70% MUST be rejected unless an explicit, documented
+exception is approved by the project maintainers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Secure Configuration and Data Handling
+Secrets, credentials, tokens, and private connection details MUST NOT be hardcoded in
+source code, tests, documentation, or committed configuration. They MUST be supplied
+through the approved environment or secret-management mechanism. Database access MUST
+use Supabase PostgreSQL with least-privilege credentials, and sensitive data MUST be
+validated, protected in transit, and excluded from logs unless explicitly required.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Reproducible Delivery and Traceability
+Application code and the database MUST be deployable through the approved Supabase
+workflow. Database schema changes MUST be versioned and reproducible. Every change MUST
+be attributable through review, automated checks, and a Conventional Commits-compliant
+commit message. API documentation, tests, and deployment configuration MUST evolve with
+the implementation that they describe.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology and Security Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+The minimum supported technology baseline is Java 21, Spring Boot, FastAPI, JavaScript,
+HTML, CSS or Tailwind CSS, Supabase, and PostgreSQL. The project MUST define the
+responsibility of each backend framework before implementation of a feature that uses
+both. OpenAPI documentation MUST remain synchronized with the deployed REST API.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Supabase MUST be the managed platform for the PostgreSQL database and the approved
+deployment target for the application code. Environment-specific configuration MUST be
+externalized, and production credentials MUST be managed outside the repository.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow and Quality Gates
+
+Each feature MUST begin with an agreed API and data contract when it crosses a service
+boundary. Implementers MUST add or update unit and integration tests with the change,
+run the relevant test suite, verify the 70% coverage gate, and update OpenAPI artifacts
+before requesting review. Reviewers MUST check endpoint integration tests, security of
+configuration, migration reproducibility, documentation synchronization, and commit
+message format. Deployment MUST be blocked when required checks fail.
 
 ## Governance
 <!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the governing project policy and supersedes conflicting local
+practice. Amendments MUST be proposed in a reviewed change to this file, state their
+rationale and impact, update the sync report, and preserve or explicitly revise the
+quality gates. Versioning follows semantic versioning: MAJOR for backward-incompatible
+governance changes, MINOR for new or materially expanded principles, and PATCH for
+clarifications or non-semantic corrections. Compliance MUST be reviewed at every
+feature review and before deployment; exceptions MUST be written, scoped, time-bound,
+and approved by the project maintainers.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-12-11
